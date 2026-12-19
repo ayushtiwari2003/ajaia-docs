@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajaia Docs — Collaborative Editor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">📄 Ajaia Docs</div>
+  <div class="head-actions">
+    <span id="mode" class="mode" title="Storage mode"></span>
+    <label>Acting as
+      <select id="userSelect" aria-label="Switch seeded user"></select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <div class="side-actions">
+      <button id="newDoc" class="primary">+ New document</button>
+      <label class="upload-btn">⬆ Upload .txt / .md
+        <input id="upload" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
+      </label>
+    </div>
+    <input id="search" type="search" placeholder="Search documents…" aria-label="Search documents">
+    <h3>My documents</h3>
+    <ul id="ownedList" class="doc-list"></ul>
+    <h3>Shared with me</h3>
+    <ul id="sharedList" class="doc-list"></ul>
+    <p class="hint">Seeded users: ayush@ajaia.demo, priya@ajaia.demo, rahul@ajaia.demo.
+    Switch user above to test sharing. Only .txt and .md uploads are supported (max 500 KB).</p>
+  </aside>
+
+  <section class="editor-pane">
+    <div id="empty" class="empty">Select a document, or create a new one.</div>
+    <div id="editorWrap" hidden>
+      <div class="title-row">
+        <input id="title" aria-label="Document title" maxlength="120">
+        <span id="accessBadge" class="badge"></span>
+        <button id="shareBtn">Share</button>
+        <button id="deleteBtn" class="danger">Delete</button>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Formatting">
+        <button data-cmd="bold" title="Bold"><b>B</b></button>
+        <button data-cmd="italic" title="Italic"><i>I</i></button>
+        <button data-cmd="underline" title="Underline"><u>U</u></button>
+        <span class="sep"></span>
+        <button data-block="H1">H1</button>
+        <button data-block="H2">H2</button>
+        <button data-block="P">Text</button>
+        <span class="sep"></span>
+        <button data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
+        <button data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+        <span class="spacer"></span>
+        <span id="saveState" class="save-state"></span>
+        <button id="saveBtn" class="primary">Save</button>
+      </div>
+      <div id="editor" contenteditable="true" aria-label="Document content"></div>
+      <p id="meta" class="hint"></p>
+    </div>
+  </section>
+</main>
+
+<dialog id="shareDialog">
+  <h3>Share document</h3>
+  <p class="hint">Share with a seeded user by email, as viewer or editor.</p>
+  <div id="shareList"></div>
+  <form method="dialog" id="shareForm">
+    <input id="shareEmail" type="email" placeholder="priya@ajaia.demo" required>
+    <select id="shareRole"><option value="viewer">Viewer</option><option value="editor">Editor</option></select>
+    <button id="shareSubmit" class="primary" value="share">Share</button>
+    <button value="close" formnovalidate>Close</button>
+  </form>
+  <p id="shareError" class="error"></p>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
